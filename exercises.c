@@ -43,6 +43,13 @@ Al finalizar retorna la lista creada.
 
 List* crea_lista() {
    List* L = create_list();
+   for(int i = 0; i <= 10; i++){
+      int* dato = (int*)malloc(sizeof(int));
+      if (dato != NULL){
+         *dato = i;
+         pushBack(L, (int*)dato);
+      }
+   }
    return L;
 }
 
@@ -52,7 +59,13 @@ Crea una función que reciba una lista de enteros (int*) y
 retorne la suma de sus elementos.
 */
 int sumaLista(List *L) {
-   return 0;
+   int suma = 0;
+   int *numero = first(L);
+   while(numero != NULL){
+      suma += *numero;
+      numero = next(L);
+   }
+   return suma;
 }
 
 /*
@@ -65,7 +78,13 @@ posiciona en el elemento anterior.
 */
 
 void eliminaElementos(List*L, int elem){
-
+   int* dato = first(L);
+   while(dato != NULL){
+      if(*dato == elem){
+         popCurrent(L);
+      }
+      dato = next(L);
+   }
 }
 
 /*
@@ -76,6 +95,19 @@ Puedes usar una pila auxiliar.
 */
 
 void copia_pila(Stack* P1, Stack* P2) {
+   Stack* P_aux = create_list();
+   while(top(P1) != NULL){
+      void* elemento = top(P1);
+      push(P_aux, elemento);
+      pop(P1);
+   }
+   while(top(P_aux) != NULL){
+      void* elemento = top(P_aux);
+      push(P1, elemento);
+      push(P2, elemento);
+      pop(P_aux);
+   }
+   free(P_aux);
 }
 
 /*
@@ -86,6 +118,7 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 */
 
 int parentesisBalanceados(char *cadena) {
+   //No logre entender como hacer el ejercicio, por lo que lo deje en 0
+   //le pregunte a la IA el por donde empezar pero no me dio una respuesta clara
    return 0;
 }
-
